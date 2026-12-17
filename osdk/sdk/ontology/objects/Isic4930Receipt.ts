@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PipelineSegment } from './PipelineSegment.js';
+import type { Isic4930SchemeEntry } from './Isic4930SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FlowVolumeRecord {
+export namespace Isic4930Receipt {
   export type PropertyKeys =
-    | 'billingAmount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'meterId'
-    | 'recordTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'volumeCubicMeters';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly segment: $SingleLinkAccessor<PipelineSegment>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4930SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BillingAmount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly billingAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace FlowVolumeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace FlowVolumeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeterId'
+     *   display name: 'ReceiptId'
      */
-    readonly meterId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RecordTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace FlowVolumeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VolumeCubicMeters'
+     *   display name: 'VerifiedAt'
      */
-    readonly volumeCubicMeters: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FlowVolumeRecord, FlowVolumeRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4930Receipt, Isic4930Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FlowVolumeRecord.Props = keyof FlowVolumeRecord.Props,
-  > = $Osdk.Instance<FlowVolumeRecord, OPTIONS, K>;
+    K extends keyof Isic4930Receipt.Props = keyof Isic4930Receipt.Props,
+  > = $Osdk.Instance<Isic4930Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FlowVolumeRecord.Props = keyof FlowVolumeRecord.Props,
+    K extends keyof Isic4930Receipt.Props = keyof Isic4930Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FlowVolumeRecord extends $ObjectTypeDefinition {
+export interface Isic4930Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FlowVolumeRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4930Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FlowVolumeRecord.ObjectSet;
-    props: FlowVolumeRecord.Props;
-    linksType: FlowVolumeRecord.Links;
-    strictProps: FlowVolumeRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FlowVolumeRecord';
-    description: 'A telemetry record capturing volume throughput and billing data for a pipeline segment over a defined period.';
-    displayName: 'Flow Volume Record';
+    objectSet: Isic4930Receipt.ObjectSet;
+    props: Isic4930Receipt.Props;
+    linksType: Isic4930Receipt.Links;
+    strictProps: Isic4930Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4930Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4930.';
+    displayName: 'ISIC-4930 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface FlowVolumeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      segment: $ObjectMetadata.Link<PipelineSegment, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4930SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BillingAmount'
+       *   display name: 'CanonicalTargetId'
        */
-      billingAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface FlowVolumeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface FlowVolumeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeterId'
+       *   display name: 'ReceiptId'
        */
-      meterId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface FlowVolumeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VolumeCubicMeters'
+       *   display name: 'VerifiedAt'
        */
-      volumeCubicMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FlowVolumeRecord';
+    rid: 'ri.Isic4930Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FlowVolumeRecord = {
+export const Isic4930Receipt = {
   type: 'object',
-  apiName: 'FlowVolumeRecord',
+  apiName: 'Isic4930Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FlowVolumeRecord',
+    rid: 'ri.Isic4930Receipt',
   },
-} satisfies FlowVolumeRecord & { internalDoNotUseMetadata: { rid: string } } as FlowVolumeRecord;
+} satisfies Isic4930Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4930Receipt;
